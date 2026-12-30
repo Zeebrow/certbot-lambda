@@ -7,7 +7,10 @@ terraform {
   }
   required_version = ">= 0.15"
   required_providers {
-    aws = ">= 3.48.0"
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.75"
+    }
   }
 }
 
@@ -167,12 +170,12 @@ resource "aws_lambda_permission" "schedule" {
 locals {
   name_prefix = "${var.lambda_name}-"
 
-  aws_region     = data.aws_region.current.name
+  aws_region     = data.aws_region.current.region
   aws_partition  = data.aws_arn.current.partition
   aws_account_id = data.aws_caller_identity.current.account_id
 
   #certbot_version = "1.17.0"
-  certbot_version = "2.5.0"
+  certbot_version = "5.12.1"
 
   certbot_emails  = join(",", var.emails)
   certbot_domains = join(",", var.domains)

@@ -16,23 +16,24 @@ Inspired by [Deploying EFF's Certbot in AWS Lambda](https://arkadiyt.com/2018/01
 ./package.sh
 ```
 
-## How to update certbot version
+## How to update dependencies
 
-- Source virtualenv
+Direct dependencies (including any extra DNS plugins) are listed in `requirements.in`.
+`requirements.txt` is generated from it. Use the same Python version as `package.sh`
+and the `lambda_runtime` Terraform variable.
+
 ```bash
-source certbot/venv/bin/activate
+python3.15 -m venv venv
+venv/bin/pip install pip-tools
+venv/bin/pip-compile --upgrade --strip-extras --no-emit-trusted-host -o requirements.txt requirements.in
 ```
-- Recreate requirements.txt with any plugins
-```bash
-readonly CERTBOT_VERSION=1.17.0
-readonly CERTBOT_DNS_TENCENTCLOUD_VERSION=1.3.0
-pip3 install \
-    certbot==${CERTBOT_VERSION} \
-    certbot-dns-route53==${CERTBOT_VERSION} \ 
-    certbot-dns-tencentcloud==${CERTBOT_DNS_TENCENTCLOUD_VERSION} # Optional dns plugin
-```
-- Create new requirements file
-```bash
-# https://stackoverflow.com/questions/39577984/what-is-pkg-resources-0-0-0-in-output-of-pip-freeze-command
-pip freeze | grep -v "pkg-resources" > requirements.txt
+
+## How to test against Let's Encrypt staging
+
+Deploy a separate test function, with its own Terraform state and S3 prefix, and set:
+
+```hcl
+lambda_custom_environment = {
+  CERTBOT_SERVER = "https://acme-staging-v02.api.letsencrypt.org/directory"
+}
 ```

@@ -5,8 +5,9 @@ import shutil
 import boto3
 import certbot.main
 
-# Let’s Encrypt acme-v02 server that supports wildcard certificates
-CERTBOT_SERVER = 'https://acme-v02.api.letsencrypt.org/directory'
+# Let’s Encrypt acme-v02 server that supports wildcard certificates.
+# Override with the CERTBOT_SERVER environment variable, e.g. to test against staging.
+CERTBOT_SERVER = os.getenv('CERTBOT_SERVER', 'https://acme-v02.api.letsencrypt.org/directory')
 
 # Temp dir of Lambda runtime
 CERTBOT_DIR = '/tmp/certbot'

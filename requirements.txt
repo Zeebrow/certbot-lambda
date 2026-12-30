@@ -1,30 +1,68 @@
-acme>=1.17.0
-boto3==1.18.6
-botocore==1.21.6
-certbot==2.5.0
-certbot-dns-route53==2.5.0
-certifi>=2021.5.30
-cffi>=1.14.6
-charset-normalizer==2.0.3
-ConfigArgParse==1.5.1
-configobj>=5.0.6
-cryptography>=40
-distro==1.5.0
-idna==3.2
-jmespath==0.10.0
-josepy>=1.8.0
-parsedatetime==2.6
-pycparser==2.20
-pyOpenSSL>=20.0.1
-pyRFC3339==1.1
-python-dateutil==2.8.2
-pytz==2021.1
-requests==2.26.0
-requests-toolbelt==0.9.1
-s3transfer==0.5.0
-six==1.16.0
-urllib3==1.26.6
-zope.component==5.0.1
-zope.event==4.5.0
-zope.hookable>=5.1.0
-zope.interface>=5.4.0
+acme==5.12.1
+    # via
+    #   certbot
+    #   certbot-dns-route53
+boto3==1.45.10
+    # via
+    #   -r requirements.in
+    #   certbot-dns-route53
+botocore==1.45.10
+    # via
+    #   boto3
+    #   s3transfer
+certbot==5.12.1
+    # via
+    #   -r requirements.in
+    #   certbot-dns-route53
+certbot-dns-route53==5.12.1
+    # via -r requirements.in
+certifi==2026.11.20
+    # via requests
+cffi==2.1.1
+    # via cryptography
+charset-normalizer==3.5.3
+    # via requests
+configargparse==1.10.2
+    # via certbot
+configobj==5.0.9
+    # via certbot
+cryptography==51.0.1
+    # via
+    #   acme
+    #   certbot
+    #   josepy
+    #   pyopenssl
+distro==1.9.0
+    # via certbot
+idna==3.22
+    # via requests
+jmespath==1.1.0
+    # via
+    #   boto3
+    #   botocore
+josepy==2.4.0
+    # via
+    #   acme
+    #   certbot
+parsedatetime==2.8
+    # via certbot
+pycparser==3.12
+    # via cffi
+pyopenssl==26.5.1
+    # via acme
+pyrfc3339==2.1.2
+    # via
+    #   acme
+    #   certbot
+python-dateutil==4.0.0
+    # via botocore
+requests==2.34.2
+    # via acme
+s3transfer==0.19.5
+    # via boto3
+tzdata==2026.6
+    # via python-dateutil
+urllib3==2.8.1
+    # via
+    #   botocore
+    #   requests

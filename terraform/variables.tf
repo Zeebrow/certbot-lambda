@@ -85,7 +85,7 @@ variable "lambda_filename" {
 variable "lambda_runtime" {
   description = "Name of the runtime for lambda function."
   type        = string
-  default     = "python3.10"
+  default     = "python3.15"
 }
 
 variable "lambda_memory_size" {
